@@ -13,7 +13,7 @@ const path = require('path');
 const { CHECKED, guides } = require('./guides-data');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://vamshipammi.github.io/recurra-site/';
+const SITE = 'https://rebilo.ydebug.com/';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.ydebug.recurra';
 
 const esc = (s) =>
