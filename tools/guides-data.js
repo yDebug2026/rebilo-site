@@ -547,6 +547,467 @@ const guides = [
     ],
     sources: [{ label: 'SonyLIV: cancel subscription', url: 'https://www.sonyliv.com/cancelsubscription' }],
   },
+  {
+    slug: 'upi-autopay',
+    name: 'UPI AutoPay',
+    company: 'NPCI or any UPI app',
+    checked: '2026-12-19',
+    teaser: 'in Google Pay, PhonePe, Paytm or BHIM, or all in one place with NPCI’s MyUPI',
+    description:
+      'How to cancel a UPI AutoPay mandate in Google Pay, PhonePe, Paytm or BHIM, or find every mandate with NPCI’s MyUPI, and what happens to the subscription afterwards.',
+    summary:
+      'A UPI AutoPay mandate lets a company take money from your bank account on a schedule. You cancel (revoke) it in the UPI app you used to set it up, and confirm with your UPI PIN. This stops future debits only. Money already taken is not refunded.',
+    sections: [
+      {
+        title: 'Cancel in Google Pay',
+        steps: [
+          'Open Google Pay and tap your profile picture at the top right.',
+          'Tap **Autopay**.',
+          'In the **Live** tab, tap the mandate you want to stop.',
+          'Tap **Cancel autopay**. To stop it only for a while, tap **Pause autopay** and pick dates instead.',
+          'Enter your UPI PIN.',
+        ],
+        note: 'Google Pay says loan mandates can’t be cancelled in the app; ask the lender. The bank account linked to the mandate must be active for the cancellation to work.',
+      },
+      {
+        title: 'Cancel in PhonePe, Paytm, BHIM or another UPI app',
+        intro: 'These are the general steps HDFC Bank gives for any UPI app. Menu names differ between apps.',
+        steps: [
+          'Open the UPI app you used to set up the mandate. It shows only in that app.',
+          'Go to **Profile** or **Settings**, then open **AutoPay**, **Mandates** or **Subscriptions**.',
+          'Open the **Active** or **Live** tab.',
+          'Pick the mandate and tap **Cancel** or **Revoke**.',
+          'Enter your UPI PIN to confirm.',
+        ],
+        note: 'If you can’t find the mandate, use MyUPI below.',
+      },
+      {
+        title: 'See all your mandates with NPCI’s MyUPI',
+        intro:
+          'MyUPI is NPCI’s help service. It lists your UPI AutoPay mandates from all your UPI apps in one place, and lets you pause, resume or revoke them. It then opens the app where you set up the mandate to finish.',
+        steps: [
+          'In a supported UPI app, tap the **MyUPI** tab, or open upihelp.npci.org.in and choose your UPI app.',
+          'Give one-time consent if asked.',
+          'Open **UPI Transaction Mandate Management** to see your mandates.',
+          'Choose to pause, resume or revoke, and finish in the UPI app that opens.',
+        ],
+        note: 'NPCI lists PhonePe, Paytm, BHIM, Navi, super.money, Kotak, POP and INDmoney among the apps that work with MyUPI.',
+      },
+      {
+        title: 'What happens after you cancel',
+        bullets: [
+          'The company can’t debit your account for that mandate any more. Payments already made are not reversed.',
+          'Your plan with the company may stay open. Cancel it on the company’s website or app too, for example [Netflix](netflix) or [Spotify](spotify).',
+          'If you cancelled with the company first, check your UPI app afterwards. The mandate should show as cancelled or revoked.',
+        ],
+      },
+      {
+        title: 'Rules worth knowing',
+        bullets: [
+          'You get a notice at least 24 hours before each debit. In Google Pay you can tap it to pause or cancel.',
+          'Mandates up to ₹15,000 need your UPI PIN only once, when you set them up. Above that, you enter your PIN for each payment.',
+          'If a debit looks like fraud, contact your bank straight away, call 1930, or report it at cybercrime.gov.in.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Google Pay Help: manage UPI Autopay mandates', url: 'https://support.google.com/pay/india/answer/10840624?hl=en' },
+      { label: 'NPCI: MyUPI', url: 'https://www.npci.org.in/product/myupi.html' },
+      { label: 'HDFC Bank: cancel a UPI AutoPay mandate', url: 'https://www.hdfc.bank.in/payments/services/cancel-upi-autopay-mandate' },
+    ],
+  },
+  {
+    slug: 'card-autopay',
+    name: 'a card autopay (e-mandate)',
+    company: 'any bank or card network',
+    checked: '2026-12-19',
+    teaser: 'stop a recurring charge on a debit or credit card: SiHub, HDFC Bank, SBI Card, ICICI Bank',
+    description:
+      'How to stop a recurring payment on an Indian debit or credit card: your rights under RBI’s e-mandate rules, the SiHub portal, and steps for HDFC Bank, SBI Card and ICICI Bank.',
+    summary:
+      'When you let a company charge your card every month, your bank records an e-mandate (a standing instruction). RBI rules say your bank must let you withdraw it at any time. Most banks do this through an online portal, often SiHub.',
+    sections: [
+      {
+        title: 'Your rights under RBI rules',
+        bullets: [
+          'Your bank must notify you at least 24 hours before each charge, with the merchant, amount, date and the e-mandate reference number.',
+          'You can opt out of a single charge or withdraw the whole e-mandate at any time.',
+          'Charges up to ₹15,000 can go through without an OTP. Above that, you approve each one (₹1,00,000 for insurance, mutual funds and credit card bills).',
+          'Banks can’t charge you for using e-mandates.',
+        ],
+        note: 'The pre-debit SMS or email usually has a link to your bank’s mandate portal. That is the quickest way in.',
+      },
+      {
+        title: 'HDFC Bank debit and credit cards',
+        steps: [
+          'On the HDFC Bank website, click **Login**.',
+          'Choose **Merchant Standing Instructions**. HDFC Bank’s mandate portal opens.',
+          'Sign in and find the e-mandate you want to stop.',
+          'Cancel (withdraw) it.',
+        ],
+        note: 'HDFC Bank says mandates on an old or inactive card can’t be cancelled on the portal. Cancel those with the merchant.',
+      },
+      {
+        title: 'SBI Card (credit cards)',
+        steps: [
+          'Open sbicard.com/emandates and log in. In the SBI Card app, open the menu, then **Services** › **Manage Recurring Transactions**.',
+          'Pick the card with the e-mandate and click **Proceed**, then **Proceed** again after the disclaimer.',
+          'Click **Delete** next to the e-mandate, then **Yes**.',
+          'Enter the OTP sent to your registered mobile number and click **Submit**.',
+        ],
+        note: 'The OTP screen shows a ₹2 transaction. SBI Card says this only checks the OTP and your card is not charged.',
+      },
+      {
+        title: 'ICICI Bank debit and credit cards',
+        steps: [
+          'Find your Mandate ID in the SMS or email you got when you set up the mandate, or in a pre-debit notice.',
+          'Open ICICI Bank’s **Manage Standing Instructions** page.',
+          'If the Mandate ID starts with IC, choose the **mandate HQ** portal; otherwise choose the **SI hub** portal.',
+          'Log in with your card number and manage the mandate there.',
+        ],
+        note: 'ICICI Bank says it can’t cancel a standing instruction for you, and that opting out or pausing stops it only for a while.',
+      },
+      {
+        title: 'After you cancel',
+        bullets: [
+          'Stopping the e-mandate stops future charges to your card. Your plan with the company may stay open, so cancel it with the company too.',
+          'If your card is replaced or renewed, old e-mandates don’t move to the new card.',
+          'Paying by UPI instead? See [how to cancel UPI AutoPay](upi-autopay).',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'RBI: Digital Payments – E-mandate Framework, 2026', url: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13374' },
+      { label: 'HDFC Bank: e-mandate for cards', url: 'https://www.hdfc.bank.in/cards/services/emandate-for-debit-credit-cards' },
+      { label: 'SBI Card: recurring e-mandates', url: 'https://www.sbicard.com/en/personal/benefits/utility-bill-payments/recurring-e-mandates.page' },
+      { label: 'ICICI Bank: manage standing instructions', url: 'https://www.icici.bank.in/personal-banking/cards/merchant-standing-instructions' },
+    ],
+  },
+  {
+    slug: 'jiosaavn-pro',
+    name: 'JioSaavn Pro',
+    company: 'JioSaavn',
+    checked: '2026-12-19',
+    teaser: 'in the app, on the website, or through Google Play, Apple or a Jio recharge',
+    description:
+      'How to cancel JioSaavn Pro in India in the app, on the website, or through Google Play or Apple. What happens after cancelling, Jio recharge plans and refunds.',
+    summary:
+      'JioSaavn Pro renews automatically unless you turn off auto-renewal at least 24 hours before the current period ends. How you cancel depends on how you paid. After cancelling, you keep Pro until the end of the period you’ve paid for.',
+    sections: [
+      {
+        title: 'Check how you pay first',
+        bullets: [
+          'One-time purchases don’t need to be cancelled. They simply end when they run out.',
+          'To see your plan’s validity in the app, tap **Pro** at the bottom of the home screen. On the website, log in and open the Pro page.',
+          'If you pay through Google Play or Apple, your renewal date is in that store’s subscription settings or on its invoice.',
+        ],
+      },
+      {
+        title: 'Cancel in the JioSaavn app (UPI, card or net banking)',
+        steps: [
+          'Open the JioSaavn app and go to **Settings**.',
+          'Tap **Manage Plan**, then **Change Plan**.',
+          'Choose **No Plan/Free Plan**.',
+          'Add feedback about why you’re cancelling if you’re asked, then confirm.',
+        ],
+        note: 'JioSaavn’s help pages don’t say whether cancelling also removes a UPI AutoPay mandate. If JioSaavn still shows in your UPI app’s AutoPay list, see [how to cancel UPI AutoPay](upi-autopay).',
+      },
+      {
+        title: 'Cancel on the website',
+        intro: 'Use this if you bought Pro on jiosaavn.com.',
+        steps: [
+          'Log in at jiosaavn.com on a laptop or phone browser.',
+          'Click the profile icon in the top-right corner.',
+          'Click **Account Settings**.',
+          'Under the **Subscriptions** tab, click **Cancel**.',
+        ],
+      },
+      {
+        title: 'If you pay through Google Play or Apple',
+        steps: [
+          'In the JioSaavn app, go to **Settings**, then **Manage Plan**, then **Change Plan**, and choose **No Plan/Free Plan**.',
+          'Then turn off the subscription in the store: see [Google Play](google-play-subscription) or [Apple](apple-subscription).',
+        ],
+      },
+      {
+        title: 'If Pro came with a Jio recharge',
+        intro:
+          'JioSaavn says that when Pro comes with a Jio recharge, how long it lasts depends on that offer. You can see the offer details in the MyJio app. JioSaavn’s help pages don’t give separate steps to cancel it.',
+      },
+      {
+        title: 'What happens after you cancel',
+        bullets: [
+          'You keep all Pro benefits until the end of your current billing period. After that, the plan doesn’t renew.',
+          'If you cancel a Family or Duo plan, every member moves to JioSaavn’s free tier with ads when the plan ends.',
+          'JioSaavn says subscriptions are not refundable once purchased, including ones that auto-renewed, and there is no partial refund for the rest of the period.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'JioSaavn Help: cancel my subscription', url: 'https://help.jiosaavn.com/hc/en-us/articles/360020522171-How-do-I-cancel-my-subscription' },
+      { label: 'JioSaavn Help: refunds', url: 'https://help.jiosaavn.com/hc/en-us/articles/360020522251-How-can-I-get-a-refund' },
+      { label: 'JioSaavn Help: days left before renewal', url: 'https://help.jiosaavn.com/hc/en-us/articles/360020258072-How-many-days-are-left-before-my-subscription-expires-renews' },
+      { label: 'JioSaavn terms', url: 'https://www.jiosaavn.com/corporate/terms/' },
+    ],
+  },
+  {
+    slug: 'swiggy-one',
+    name: 'Swiggy One',
+    company: 'Swiggy',
+    checked: '2026-12-19',
+    teaser: 'what Swiggy’s terms say about cancelling, refunds and renewal',
+    description:
+      'Can you cancel Swiggy One in India? What Swiggy’s own terms say about cancelling Swiggy One and One Lite, refunds and renewal, and the one case where you get your money back.',
+    summary:
+      'Swiggy’s terms say a Swiggy One or Swiggy One Lite membership cannot be cancelled once you buy it. It runs until the end of the period you paid for. The one exception is a membership bought together with a food order that then gets cancelled.',
+    sections: [
+      {
+        title: 'Can you cancel Swiggy One?',
+        bullets: [
+          'No. Swiggy’s terms say that once you buy Swiggy One or Swiggy One Lite, it cannot be cancelled or ended during its period.',
+          'If you don’t want it any more, don’t buy a new plan when this one ends.',
+          'The terms describe paying a fee for a fixed plan and do not mention automatic renewal. Plan lengths and prices are shown in the Swiggy app.',
+        ],
+        note: 'If your UPI app ever shows a Swiggy AutoPay mandate, you can cancel it there: see [how to cancel UPI AutoPay](upi-autopay).',
+      },
+      {
+        title: 'If you bought it together with a food order',
+        intro:
+          'Swiggy’s terms say that if you add Swiggy One or One Lite to an order and that order is cancelled, the membership is cancelled too and its fee is refunded.',
+        steps: [
+          'Act quickly, before the restaurant accepts the order.',
+          'Open the help section in the Swiggy app, search for your issue and start a chat.',
+          'Ask Swiggy to cancel the order.',
+        ],
+        note: 'Swiggy says it may charge a cancellation fee once an order is confirmed.',
+      },
+      {
+        title: 'Refunds',
+        bullets: [
+          'There is no refund for stopping partway through, because the plan cannot be cancelled.',
+          'If Swiggy itself cancels or changes your membership, it refunds the full months left.',
+          'There is no refund if Swiggy ends a membership because it decides you misused it or broke its terms.',
+          'For anything else, chat with Swiggy from the help section of the app or email support@swiggy.in.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Swiggy terms, section 9c: Swiggy One and Swiggy One Lite', url: 'https://www.swiggy.com/terms-and-conditions' },
+      { label: 'Swiggy help FAQs', url: 'https://www.swiggy.com/support/issues/faq' },
+    ],
+  },
+  {
+    slug: 'linkedin-premium',
+    name: 'LinkedIn Premium',
+    company: 'LinkedIn',
+    checked: '2026-12-19',
+    teaser: 'on desktop or phone, plus Google Play, Apple and free trials',
+    description:
+      'How to cancel LinkedIn Premium on desktop, Android or iPhone, including Google Play and Apple billing, what happens to free trials, and LinkedIn’s 7-day refund rule.',
+    summary:
+      'How you cancel LinkedIn Premium depends on where you bought it: from LinkedIn, the Apple App Store or Google Play. Cancel at least one day before your billing date to avoid the next charge. Paid features stay until the end of the billing cycle, but a free trial ends straight away.',
+    sections: [
+      {
+        title: 'Cancel on desktop (bought from LinkedIn)',
+        steps: [
+          'Click the **Me** icon at the top of your LinkedIn homepage.',
+          'Select **Premium features**.',
+          'Click **Manage subscription** under **Plan Details**. This opens the LinkedIn Admin Center.',
+          'Click **Purchases** on the left and select your active subscription.',
+          'Click **Cancel subscription** under **Actions**.',
+          'Click **Confirm cancel**.',
+        ],
+        note: 'If you bought Premium on an iPhone through LinkedIn’s mobile website (not the App Store), LinkedIn bills you, so cancel on desktop.',
+      },
+      {
+        title: 'Cancel in the LinkedIn app',
+        intro: 'Works for plans bought from LinkedIn or through Google Play.',
+        steps: [
+          'Tap your profile photo.',
+          'Tap **Premium features**.',
+          'Tap **Manage your subscription**.',
+          'Tap **Cancel subscription** and follow the prompts.',
+        ],
+        note: 'You can also cancel a Google Play plan in Google Play: see [how to cancel a Google Play subscription](google-play-subscription).',
+      },
+      {
+        title: 'If you pay through Apple',
+        intro:
+          'Cancel in the LinkedIn app on your iPhone or iPad using the steps above, or from your Apple subscriptions list: see [how to cancel an Apple subscription](apple-subscription). Billing questions and refunds for App Store purchases go to Apple, not LinkedIn.',
+      },
+      {
+        title: 'Sales Navigator',
+        steps: [
+          'Click the icon in the top-right corner and choose **Settings & Privacy**.',
+          'Select **Account Preferences**, then scroll to **Subscriptions & payments**.',
+          'Click **Manage Premium account**, then **Manage Subscription**. The LinkedIn Admin Center opens.',
+          'Click **Purchases** and select the subscription.',
+          'In **Actions**, choose **Cancel free trial** or **Cancel subscription** and follow the steps.',
+        ],
+        note: 'If your employer provides Sales Navigator, ask your admin to remove you instead.',
+      },
+      {
+        title: 'What happens after you cancel',
+        bullets: [
+          'Premium features, including InMail, stay until the end of your billing cycle. Then you go back to a free Basic account and keep your profile and connections.',
+          'A cancelled free trial ends straight away, and you can’t start another free trial for at least 12 months.',
+          'Unused InMail credits are not credited back, and a cancelled discounted offer can’t be bought again later.',
+          'LinkedIn says Premium may be refunded within 7 days of the charge if you haven’t used it. Ask on LinkedIn’s refund request page; App Store refunds come from Apple.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'LinkedIn Help: cancel Premium', url: 'https://www.linkedin.com/help/linkedin/answer/a545578' },
+      { label: 'LinkedIn Help: cancel Premium FAQ', url: 'https://www.linkedin.com/help/linkedin/answer/125589' },
+      { label: 'LinkedIn Help: Premium bought via Google Play', url: 'https://www.linkedin.com/help/linkedin/answer/a569644' },
+      { label: 'LinkedIn Help: Premium bought via the App Store', url: 'https://www.linkedin.com/help/linkedin/answer/a563180' },
+      { label: 'LinkedIn Help: cancel Sales Navigator Core', url: 'https://www.linkedin.com/help/sales-navigator/answer/a719066' },
+      { label: 'LinkedIn Help: refund policy', url: 'https://www.linkedin.com/help/linkedin/answer/a1337140' },
+    ],
+  },
+  {
+    slug: 'canva-pro',
+    name: 'Canva Pro',
+    company: 'Canva',
+    checked: '2026-12-19',
+    teaser: 'on the web, Android or iPhone, plus how to pause instead',
+    description:
+      'How to cancel Canva Pro on the web, Android or iPhone, including plans billed through Google Play or the App Store, how to pause instead, and what happens to your designs.',
+    summary:
+      'Cancelling Canva Pro stops it from renewing. You keep paid features until your current billing period ends, then your account moves to Canva Free. Your account and designs stay.',
+    sections: [
+      {
+        title: 'Check where you pay first',
+        intro: 'Cancel through the service you subscribed with, whatever device you use now. Your receipt or billing email shows which one it was.',
+        bullets: [
+          'Paid on canva.com: cancel in Canva’s **Billing** settings.',
+          'Paid through Google Play or the Apple App Store: cancel in that store. You can’t cancel it inside the Canva app.',
+          'Log in to the Canva account, and switch to the team, that holds the plan. Signing in with Google, Apple, Facebook or email can create separate Canva accounts.',
+        ],
+      },
+      {
+        title: 'Cancel on the web',
+        steps: [
+          'Log in to the right Canva account or team.',
+          'From the homepage, select your account profile to open the menu.',
+          'Select **Settings**, then **Billing**.',
+          'Under your plan, select **Cancel plan**.',
+          'Follow the prompts to confirm.',
+        ],
+        note: 'Canva sends a confirmation email. If you don’t get one, the cancellation may not have gone through, so try again.',
+      },
+      {
+        title: 'Cancel in the Canva app (paid through Canva)',
+        steps: [
+          'From the homepage, go to **More**, then **Settings**.',
+          'Go to **Subscription** (in a mobile browser it is called **Billing**).',
+          'From your plan details, follow the prompts to cancel.',
+        ],
+      },
+      {
+        title: 'If you pay through Google Play or Apple',
+        bullets: [
+          'Google Play: open the Play Store, tap your profile icon, then **Payments & subscriptions** › **Subscriptions** › Canva › **Cancel subscription**. See [how to cancel a Google Play subscription](google-play-subscription).',
+          'iPhone or iPad: **Settings** › your name › **Subscriptions** › **Canva** › **Cancel Subscription**. See [how to cancel an Apple subscription](apple-subscription). Refunds for App Store purchases come from Apple.',
+        ],
+      },
+      {
+        title: 'Pause instead of cancelling',
+        intro:
+          'Eligible plans can be paused for 3 months. You aren’t charged during the pause, and the plan restarts at the same price afterwards. A yearly plan can be paused only when it has less than two months left before it renews.',
+        steps: [
+          'Go to **Settings**, then **Billing**.',
+          'On your plan, select **Cancel plan**, then **Continue cancellation**.',
+          'Select **I want to pause my subscription**, then **Continue cancellation**.',
+          'Select **Pause for 3 months** to confirm.',
+        ],
+      },
+      {
+        title: 'What happens after you cancel',
+        bullets: [
+          'You keep paid features until the billing period ends. After that your plan becomes Canva Free, and your designs stay saved.',
+          'On Canva Business and Enterprise, only owners and admins can cancel. Canva Teams is closed to new subscribers, so once cancelled you can’t rejoin it.',
+          'If you used a Teams workspace, download important designs first. Canva says members can lose access to designs made in that team.',
+          'Canva says subscriptions are usually not refundable, but it reviews every request. Approved refunds take up to 20 business days to UPI.',
+          'Canva bills in UTC, so cancel a free trial at least one day before it ends.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Canva Help: cancel a Canva plan', url: 'https://www.canva.com/en_in/help/cancel-canva-plan/' },
+      { label: 'Canva Help: pause a plan', url: 'https://www.canva.com/en_in/help/pause-annual-canva-plan/' },
+      { label: 'Canva Help: refunds', url: 'https://www.canva.com/en_in/help/subscription-refunds/' },
+      { label: 'Canva Help: about Canva Teams', url: 'https://www.canva.com/en_in/help/about-canva-teams/' },
+    ],
+  },
+  {
+    slug: 'adobe',
+    name: 'an Adobe subscription',
+    company: 'Adobe',
+    checked: '2026-12-19',
+    teaser: 'Creative Cloud, Photoshop or Acrobat, and the 50% fee on annual plans',
+    description:
+      'How to cancel Adobe Creative Cloud, Photoshop or Acrobat in India. Covers the 14-day full refund, the 50% fee on annual plans paid monthly, and app store plans.',
+    summary:
+      'If you bought from Adobe, cancel on the Plans page of your Adobe account. Cancel within 14 days of your first order and you get a full refund. After that, an annual plan paid monthly carries a fee of 50% of what is left on the contract.',
+    directUrl: 'https://account.adobe.com/plans',
+    directLabel: 'Open your Adobe plans',
+    sections: [
+      {
+        title: 'Cancel on account.adobe.com',
+        steps: [
+          'Sign in to your Adobe account at account.adobe.com.',
+          'Select **Manage plan** for the plan you want to cancel.',
+          'Select **Cancel your plan**.',
+          'Check your plan details, then select **Continue to cancel**.',
+          'Choose a reason, then select **Continue**.',
+          'Review the details, then select **Confirm cancellation**.',
+        ],
+        note: 'Adobe sends a confirmation email. You can’t cancel while a payment is being processed; wait 24 hours and try again. The same steps cancel a free trial.',
+      },
+      {
+        title: 'The fee and refunds (India terms)',
+        intro: 'Your plan card on account.adobe.com shows which plan type you have.',
+        bullets: [
+          'Within 14 days of your first order: full refund on any plan.',
+          'Annual plan, billed monthly, after 14 days: Adobe charges a lump sum of 50% of your remaining contract obligation. You keep access until the end of that month’s billing period.',
+          'Annual plan, prepaid, after 14 days: no refund. You keep access until the end of the contract term.',
+          'Monthly plan, after 14 days: no refund. You keep access until the end of that month.',
+          'After the first year, an annual plan renews for another year unless you cancel.',
+        ],
+      },
+      {
+        title: 'Bought through the App Store or Google Play',
+        intro:
+          'Cancel in that store with the Apple ID or Google account you bought it with: see [Apple](apple-subscription) or [Google Play](google-play-subscription). The store’s refund rules apply, not Adobe’s. Your Adobe Plans page shows a **Go to App Store** or **Go to Google Store** button for these plans.',
+      },
+      {
+        title: 'Creative Cloud for teams',
+        intro: 'Adobe’s India terms say teams plans are cancelled by contacting Adobe Customer Support. The same 14-day refund and 50% fee apply.',
+      },
+      {
+        title: 'What happens after you cancel',
+        bullets: [
+          'You keep paid apps until the end of your billing period, then your account becomes a free membership.',
+          'Cloud storage drops to 5 GB. If you are over, you have 30 days to reduce it or you may lose access to files saved on Creative Cloud.',
+          'Files on your computer stay there. Lightroom originals can be downloaded for one year.',
+          'Any remaining generative credits expire.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Adobe Help: cancel your trial or subscription', url: 'https://helpx.adobe.com/in/account/individual/subscriptions-and-plans/renewals-and-cancellations/cancel-adobe-subscription.html' },
+      { label: 'Adobe India subscription and cancellation terms', url: 'https://www.adobe.com/in/legal/subscription-terms.html' },
+      { label: 'Adobe Help: access after cancellation', url: 'https://helpx.adobe.com/in/account/individual/subscriptions-and-plans/renewals-and-cancellations/account-access-after-plan-cancellation.html' },
+    ],
+  },
 ];
 
-module.exports = { CHECKED, guides, playBilled };
+/** Headings for the guide list on cancel/index.html. Every guide must be in exactly one group. */
+const groups = [
+  { title: 'Streaming and music', slugs: ['netflix', 'amazon-prime', 'jiohotstar', 'spotify', 'youtube-premium', 'zee5', 'sonyliv', 'jiosaavn-pro'] },
+  { title: 'Apps, software and memberships', slugs: ['chatgpt-plus', 'microsoft-365', 'google-one', 'canva-pro', 'adobe', 'linkedin-premium', 'swiggy-one'] },
+  { title: 'App stores, UPI and cards', slugs: ['google-play-subscription', 'apple-subscription', 'upi-autopay', 'card-autopay'] },
+];
+
+module.exports = { CHECKED, guides, groups, playBilled };

@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { CHECKED, guides } = require('./guides-data');
+const { CHECKED, guides, groups } = require('./guides-data');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rebilo.ydebug.com/';
@@ -31,12 +31,19 @@ const rich = (s) =>
 const playLink = (medium, campaign) =>
   `${PLAY}&amp;referrer=${encodeURIComponent(`utm_source=website&utm_medium=${medium}&utm_campaign=${campaign}`)}`;
 
-const checkedLabel = new Date(`${CHECKED}T00:00:00Z`).toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+/** A guide may set its own `checked` date (YYYY-MM-DD); otherwise it uses CHECKED. */
+const checkedOf = (g) => g.checked || CHECKED;
+
+const dateLabel = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+/** Newest checked date across all guides, for the guide list in the sitemap. */
+const LATEST = guides.map(checkedOf).sort().pop();
 
 function head({ title, description, canonical, prefix }) {
   return `<!doctype html>
@@ -81,7 +88,7 @@ const list = (items, ordered = true) =>
 
 function guidePage(g) {
   const canonical = `${SITE}cancel/${g.slug}.html`;
-  const title = `How to cancel ${g.name} in India (${CHECKED.slice(0, 4)}) – Rebilo`;
+  const title = `How to cancel ${g.name} in India (${checkedOf(g).slice(0, 4)}) – Rebilo`;
   const description = g.description;
   const sections = g.sections
     .map((s) => `<h2>${esc(s.title)}</h2>\n${s.intro ? `<p>${rich(s.intro)}</p>\n` : ''}${s.steps ? list(s.steps) : ''}${s.bullets ? list(s.bullets, false) : ''}${s.note ? `\n<p class="muted">${rich(s.note)}</p>` : ''}`)
@@ -100,7 +107,7 @@ ${sections}
 
 ${cta(g.slug)}
 
-<p class="muted">Steps checked against ${sources} on ${checkedLabel}. Menus change from time to time; if something looks different, follow the official help page. Rebilo is not affiliated with ${esc(g.company || g.name)}.</p>
+<p class="muted">Steps checked against ${sources} on ${dateLabel(checkedOf(g))}. Menus change from time to time; if something looks different, follow the official help page. Rebilo is not affiliated with ${esc(g.company || g.name)}.</p>
 
 <h2>More cancel guides</h2>
 <p>${others}</p>
@@ -109,29 +116,47 @@ ${foot('../')}`;
 
 function indexPage() {
   const canonical = `${SITE}cancel/`;
-  const items = guides
-    .map((g) => `<li><a href="${g.slug}.html">How to cancel ${esc(g.name)}</a> <span class="muted">– ${esc(g.teaser)}</span></li>`)
+  const bySlug = new Map(guides.map((g) => [g.slug, g]));
+  const grouped = groups.flatMap((gr) => gr.slugs);
+  const missing = guides.filter((g) => !grouped.includes(g.slug)).map((g) => g.slug);
+  const unknown = grouped.filter((s) => !bySlug.has(s));
+  if (missing.length || unknown.length || new Set(grouped).size !== grouped.length) {
+    throw new Error(`Fix groups in guides-data.js. Not grouped: ${missing}. Unknown: ${unknown}.`);
+  }
+  const items = groups
+    .map(
+      (gr) =>
+        `<h2>${esc(gr.title)}</h2>\n<ul>\n${gr.slugs
+          .map((s) => bySlug.get(s))
+          .map((g) => `<li><a href="${g.slug}.html">How to cancel ${esc(g.name)}</a> <span class="muted">– ${rich(g.teaser)}</span></li>`)
+          .join('\n')}\n</ul>`,
+    )
     .join('\n');
   return `${head({
     title: 'How to cancel subscriptions in India – step-by-step guides | Rebilo',
     description:
-      'Step-by-step guides to cancel Netflix, Amazon Prime, JioHotstar, Spotify, YouTube Premium and more in India, checked against each service’s own help pages.',
+      'Step-by-step guides to cancel Netflix, Amazon Prime, JioHotstar, Spotify, Adobe, UPI AutoPay mandates and more in India, checked against each service’s own help pages.',
     canonical,
     prefix: '../',
   })}<h1>How to cancel a subscription</h1>
 <p class="lead">Short, step-by-step guides for the subscriptions people in India pay for most. Each one is checked against the service's own help pages.</p>
 <div class="card">
-<ul>
 ${items}
-</ul>
 </div>
 ${cta('guides-index')}
 ${foot('../')}`;
 }
 
 function sitemap() {
-  const pages = ['', 'cancel/', ...guides.map((g) => `cancel/${g.slug}.html`), 'support.html', 'privacy.html', 'delete-data.html'];
-  const urls = pages.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${CHECKED}</lastmod></url>`).join('\n');
+  const pages = [
+    ['', CHECKED],
+    ['cancel/', LATEST],
+    ...guides.map((g) => [`cancel/${g.slug}.html`, checkedOf(g)]),
+    ['support.html', CHECKED],
+    ['privacy.html', CHECKED],
+    ['delete-data.html', CHECKED],
+  ];
+  const urls = pages.map(([p, d]) => `  <url><loc>${SITE}${p}</loc><lastmod>${d}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
